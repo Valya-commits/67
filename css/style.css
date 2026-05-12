@@ -1,0 +1,641 @@
+/* ============================================
+   Часть 4: CSS Foundation — Переменные, Сброс, База
+   ============================================ */
+
+/* Подключение шрифтов (если не через link в HTML, но мы уже подключили) */
+/* Google Fonts уже в HTML */
+
+:root {
+    /* Цветовая схема: приглушённый антрацит, благородный красный акцент */
+    --color-primary: #1A1A1A;     /* Основной текст, шапка */
+    --color-secondary: #C8102E;   /* Акцент, кнопки, линии (красный) */
+    --color-text: #333333;
+    --color-text-light: #666666;
+    --color-bg: #FAFAFA;
+    --color-bg-alt: #F0F0F0;
+    --color-white: #FFFFFF;
+
+    /* Шрифты */
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    /* Отступы */
+    --spacing-unit: 8px;
+    --spacing-xs: calc(var(--spacing-unit) * 1);   /* 8px */
+    --spacing-sm: calc(var(--spacing-unit) * 2);   /* 16px */
+    --spacing-md: calc(var(--spacing-unit) * 3);   /* 24px */
+    --spacing-lg: calc(var(--spacing-unit) * 5);   /* 40px */
+    --spacing-xl: calc(var(--spacing-unit) * 8);   /* 64px */
+
+    /* Контейнер */
+    --container-max: 1200px;
+    --container-padding: var(--spacing-md);
+
+    /* Тени и скругления */
+    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+    --radius: 8px;
+}
+
+/* Сброс и база */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    min-height: 100vh;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Класс-помощник для скрытия элементов только визуально (для accessibility) */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Общие классы */
+.container {
+    max-width: var(--container-max);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--container-padding);
+    padding-right: var(--container-padding);
+}
+
+.section {
+    padding: var(--spacing-xl) 0;
+}
+
+.section--alt {
+    background-color: var(--color-bg-alt);
+}
+
+.section__title {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+    padding-bottom: var(--spacing-sm);
+}
+
+.section__title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background-color: var(--color-secondary);
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 32px;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    font-family: var(--font-body);
+}
+
+.btn--primary {
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+}
+
+.btn--primary:hover {
+    background-color: #A30D25;
+    transform: translateY(-2px);
+}
+
+/* ============================================
+   Часть 5: Шапка (Header & Navigation) на Flexbox
+   ============================================ */
+
+.header {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: var(--spacing-sm) 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.header__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo img {
+    display: block;
+}
+
+.nav__list {
+    display: flex;
+    gap: 24px;
+}
+
+.nav__link {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--color-white);
+    position: relative;
+    padding-bottom: 4px;
+    transition: color 0.3s;
+}
+
+.nav__link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-secondary);
+    transition: width 0.3s ease;
+}
+
+.nav__link:hover::after,
+.nav__link:focus-visible::after {
+    width: 100%;
+}
+
+/* ============================================
+   Часть 6: Главный экран (Hero) с Flexbox
+   ============================================ */
+
+.hero {
+    padding: var(--spacing-lg) 0;
+    background-color: var(--color-white);
+    overflow: hidden;
+}
+
+.hero__inner {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--spacing-xl);
+}
+
+.hero__content {
+    flex: 1 1 50%;
+    max-width: 50%;
+}
+
+.hero__title {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1.2;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-md);
+    max-width: 20ch;
+}
+
+.hero__lead {
+    font-size: 1.2rem;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-md);
+    max-width: 65ch;
+}
+
+.hero__meta {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+}
+
+.hero__figure {
+    flex: 1 1 50%;
+    max-width: 50%;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+}
+
+/* ============================================
+   Часть 8: Сетка статей на Flexbox
+   ============================================ */
+
+.articles-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.article-card {
+    flex: 1 1 calc(33.333% - 20px); /* 3 в ряд с учётом gap */
+    min-width: 280px;
+    background-color: var(--color-white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.article-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.article-card__figure {
+    overflow: hidden;
+    height: 200px;
+}
+
+.article-card__figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.article-card:hover .article-card__figure img {
+    transform: scale(1.05);
+}
+
+.article-card__body {
+    padding: var(--spacing-md);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.article-card__tag {
+    display: inline-block;
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: var(--spacing-xs);
+    align-self: flex-start;
+}
+
+.article-card__title {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-xs);
+    line-height: 1.3;
+}
+
+.article-card__excerpt {
+    color: var(--color-text-light);
+    font-size: 0.95rem;
+    margin-bottom: var(--spacing-sm);
+    flex: 1;
+    /* Ограничение строк (line-clamp) */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.article-card__meta {
+    display: flex;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: var(--color-text-light);
+    margin-top: auto;
+}
+
+/* ============================================
+   Часть 9: Рубрикатор и О журнале
+   ============================================ */
+
+.categories__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.category-tag {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: var(--color-white);
+    border: 2px solid var(--color-primary);
+    color: var(--color-primary);
+    border-radius: 30px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.category-tag:hover,
+.category-tag:focus-visible {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+/* О журнале */
+.about__inner {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--spacing-xl);
+}
+
+.about__content {
+    flex: 1 1 50%;
+    max-width: 50%;
+}
+
+.about__content p {
+    font-size: 1.1rem;
+    margin-bottom: var(--spacing-md);
+    max-width: 65ch;
+}
+
+.about__quote {
+    border-left: 4px solid var(--color-secondary);
+    padding-left: var(--spacing-md);
+    font-style: italic;
+    color: var(--color-text-light);
+    margin-top: var(--spacing-md);
+}
+
+.about__quote cite {
+    display: block;
+    margin-top: var(--spacing-xs);
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.about__figure {
+    flex: 1 1 50%;
+    max-width: 50%;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+}
+
+/* ============================================
+   Часть 10: Подписка и Подвал
+   ============================================ */
+
+.subscribe__inner {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.subscribe__text {
+    margin-bottom: var(--spacing-md);
+    color: var(--color-text-light);
+}
+
+.subscribe__form {
+    display: flex;
+    gap: var(--spacing-sm);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.subscribe__input {
+    padding: 14px 20px;
+    border: 2px solid #ddd;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-family: var(--font-body);
+    flex: 1 1 300px;
+    max-width: 400px;
+    transition: border-color 0.3s;
+}
+
+.subscribe__input:focus {
+    border-color: var(--color-secondary);
+    outline: none;
+}
+
+/* Footer */
+.footer {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding-top: var(--spacing-xl);
+    padding-bottom: var(--spacing-md);
+}
+
+.footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.footer__col {
+    flex: 1 1 200px;
+}
+
+.footer__title {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-white);
+    position: relative;
+    padding-bottom: var(--spacing-xs);
+}
+
+.footer__title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background-color: var(--color-secondary);
+}
+
+.footer__col p {
+    margin-bottom: var(--spacing-xs);
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+.footer__nav li {
+    margin-bottom: var(--spacing-xs);
+}
+
+.footer__nav a:hover {
+    color: var(--color-secondary);
+}
+
+.footer__socials {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.footer__socials a {
+    color: var(--color-white);
+    opacity: 0.9;
+    transition: all 0.3s;
+    font-weight: 500;
+}
+
+.footer__socials a:hover {
+    color: var(--color-secondary);
+    opacity: 1;
+}
+
+.footer__bottom {
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: var(--spacing-md);
+    text-align: center;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* ============================================
+   Часть 11: Планшетная адаптация (max-width: 1024px)
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .hero__title {
+        font-size: 2.8rem;
+    }
+
+    .section__title {
+        font-size: 2rem;
+    }
+
+    /* Сетка статей: по 2 в ряд */
+    .article-card {
+        flex: 1 1 calc(50% - 20px);
+    }
+
+    .container {
+        padding-left: var(--spacing-sm);
+        padding-right: var(--spacing-sm);
+    }
+}
+
+/* ============================================
+   Часть 12: Мобильная адаптация (max-width: 768px)
+   ============================================ */
+
+@media (max-width: 768px) {
+    :root {
+        --container-padding: var(--spacing-sm);
+    }
+
+    /* Сброс flex-direction на column для ключевых блоков */
+    .hero__inner,
+    .about__inner,
+    .footer__inner {
+        flex-direction: column;
+        gap: var(--spacing-lg);
+    }
+
+    .hero__content,
+    .hero__figure,
+    .about__content,
+    .about__figure {
+        max-width: 100%;
+        flex-basis: 100%;
+    }
+
+    .hero__title {
+        font-size: 2.2rem;
+    }
+
+    .hero__lead {
+        font-size: 1rem;
+    }
+
+    /* Меню: вертикальный список */
+    .nav__list {
+        flex-direction: column;
+        gap: 12px;
+        background-color: var(--color-primary);
+        padding: var(--spacing-sm);
+    }
+
+    .header__inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* Карточки статей: 1 в ряд */
+    .article-card {
+        flex: 1 1 100%;
+    }
+
+    .section__title {
+        font-size: 1.8rem;
+    }
+
+    .subscribe__form {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .subscribe__input {
+        width: 100%;
+    }
+
+    /* Проверка состояний focus для доступности */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+        outline: 2px solid var(--color-secondary);
+        outline-offset: 2px;
+    }
+}
+
+/* Маленькие экраны (до 480px) */
+@media (max-width: 480px) {
+    .hero__title {
+        font-size: 1.8rem;
+    }
+
+    .btn {
+        padding: 12px 24px;
+    }
+}

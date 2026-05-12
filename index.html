@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Viper Insider — электронный журнал о вейп-культуре, технологиях, законодательстве и образе жизни. Актуальные обзоры, новости и расследования.">
+    <title>Viper Insider — Журнал о вейп-культуре и технологиях</title>
+
+    <!-- Подключение шрифтов: Playfair Display (заголовочный) + Inter (основной) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Шапка с логотипом и навигацией -->
+    <header class="header">
+        <div class="container header__inner">
+            <div class="logo">
+                <img src="img/image.png" alt="Viper Insider Logo" width="60" height="40">
+            </div>
+            <nav class="nav" aria-label="Основная навигация">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="#hero" class="nav__link">Главная</a></li>
+                    <li class="nav__item"><a href="#articles" class="nav__link">Статьи</a></li>
+                    <li class="nav__item"><a href="#categories" class="nav__link">Рубрики</a></li>
+                    <li class="nav__item"><a href="#about" class="nav__link">О журнале</a></li>
+                    <li class="nav__item"><a href="#subscribe" class="nav__link">Подписка</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Главный экран с главной статьёй -->
+        <section class="hero" id="hero">
+            <div class="container hero__inner">
+                <div class="hero__content">
+                    <h1 class="hero__title">Эволюция Pod-систем:<br>От&nbsp;новичка до&nbsp;профи в&nbsp;2026</h1>
+                    <p class="hero__lead">
+                        Как изменились под-системы за последние два года и на что обратить внимание при выборе устройства в новом сезоне. Полный гид по рынку с комментариями экспертов.
+                    </p>
+                    <div class="hero__meta">
+                        <address class="hero__author">Александр Вайпер</address>
+                        <time datetime="2026-05-10" class="hero__date">10 мая 2026</time>
+                    </div>
+                    <a href="#" class="btn btn--primary">Читать выпуск</a>
+                </div>
+                <figure class="hero__figure">
+                    <img src="img/hero-image.png" alt="Pod-система последнего поколения" width="600" height="400" loading="eager">
+                </figure>
+            </div>
+        </section>
+
+        <!-- Сетка последних статей -->
+        <section class="latest-articles section" id="articles">
+            <div class="container">
+                <h2 class="section__title">Последние материалы</h2>
+                <div class="articles-grid">
+                    <!-- Карточка 1 -->
+                    <article class="article-card">
+                        <figure class="article-card__figure">
+                            <img src="img/article-1.webp" alt="Обзор жидкости" width="400" height="250" loading="lazy">
+                        </figure>
+                        <div class="article-card__body">
+                            <span class="article-card__tag">Обзоры</span>
+                            <h3 class="article-card__title">Топ-5 жидкостей с&nbsp;необычными вкусами</h3>
+                            <p class="article-card__excerpt">Собрали самые смелые вкусовые решения этого года...</p>
+                            <div class="article-card__meta">
+                                <time datetime="2026-05-08">8 мая 2026</time>
+                                <span>•</span>
+                                <address>Мария К.</address>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Карточка 2 -->
+                    <article class="article-card">
+                        <figure class="article-card__figure">
+                            <img src="img/article-2.webp" alt="Законодательство" width="400" height="250" loading="lazy">
+                        </figure>
+                        <div class="article-card__body">
+                            <span class="article-card__tag">Право</span>
+                            <h3 class="article-card__title">Новые ограничения в&nbsp;2026: что&nbsp;нужно знать</h3>
+                            <p class="article-card__excerpt">Анализ последних поправок в закон о никотинсодержащей продукции...</p>
+                            <div class="article-card__meta">
+                                <time datetime="2026-05-05">5 мая 2026</time>
+                                <span>•</span>
+                                <address>Дмитрий П.</address>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Карточка 3 -->
+                    <article class="article-card">
+                        <figure class="article-card__figure">
+                            <img src="img/article-3.webp" alt="DIY" width="400" height="250" loading="lazy">
+                        </figure>
+                        <div class="article-card__body">
+                            <span class="article-card__tag">DIY</span>
+                            <h3 class="article-card__title">Самозамес для&nbsp;начинающих: пошаговый гайд</h3>
+                            <p class="article-card__excerpt">Как приготовить первую жидкость дома и не допустить ошибок...</p>
+                            <div class="article-card__meta">
+                                <time datetime="2026-04-28">28 апр 2026</time>
+                                <span>•</span>
+                                <address>Алексей С.</address>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Карточка 4 -->
+                    <article class="article-card">
+                        <figure class="article-card__figure">
+                            <img src="img/article-4.webp" alt="Интервью" width="400" height="250" loading="lazy">
+                        </figure>
+                        <div class="article-card__body">
+                            <span class="article-card__tag">Люди</span>
+                            <h3 class="article-card__title">Интервью с&nbsp;основателем VapeFest</h3>
+                            <p class="article-card__excerpt">О будущем вейп-индустрии, трендах и планах на фестиваль...</p>
+                            <div class="article-card__meta">
+                                <time datetime="2026-04-20">20 апр 2026</time>
+                                <span>•</span>
+                                <address>Елена В.</address>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Карточка 5 -->
+                    <article class="article-card">
+                        <figure class="article-card__figure">
+                            <img src="img/article-5.webp" alt="Безопасность" width="400" height="250" loading="lazy">
+                        </figure>
+                        <div class="article-card__body">
+                            <span class="article-card__tag">Безопасность</span>
+                            <h3 class="article-card__title">Мифы о&nbsp;батарейных блоках: разбор</h3>
+                            <p class="article-card__excerpt">Почему нельзя использовать повреждённые аккумуляторы и как их хранить...</p>
+                            <div class="article-card__meta">
+                                <time datetime="2026-04-15">15 апр 2026</time>
+                                <span>•</span>
+                                <address>Игорь Б.</address>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Карточка 6 -->
+                    <article class="article-card">
+                        <figure class="article-card__figure">
+                            <img src="img/article-6.webp" alt="Стиль" width="400" height="250" loading="lazy">
+                        </figure>
+                        <div class="article-card__body">
+                            <span class="article-card__tag">Стиль</span>
+                            <h3 class="article-card__title">Дизайн устройств: от&nbsp;коробок до&nbsp;арт-объектов</h3>
+                            <p class="article-card__excerpt">Как менялся внешний вид вейп-устройств с 2015 по 2026 год...</p>
+                            <div class="article-card__meta">
+                                <time datetime="2026-04-10">10 апр 2026</time>
+                                <span>•</span>
+                                <address>Анна М.</address>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Рубрикатор/категории -->
+        <section class="categories section section--alt" id="categories">
+            <div class="container">
+                <h2 class="section__title">Рубрики</h2>
+                <div class="categories__grid">
+                    <a href="#" class="category-tag">Обзоры устройств</a>
+                    <a href="#" class="category-tag">Жидкости</a>
+                    <a href="#" class="category-tag">Законодательство</a>
+                    <a href="#" class="category-tag">DIY и самозамес</a>
+                    <a href="#" class="category-tag">Безопасность</a>
+                    <a href="#" class="category-tag">Интервью</a>
+                    <a href="#" class="category-tag">История вейпинга</a>
+                    <a href="#" class="category-tag">Стиль и аксессуары</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- О журнале -->
+        <section class="about section" id="about">
+            <div class="container about__inner">
+                <div class="about__content">
+                    <h2 class="section__title">О журнале</h2>
+                    <p>Viper Insider — независимое издание о вейп-культуре с 2018 года. Мы тестируем устройства, анализируем законы и&nbsp;рассказываем о людях, которые формируют индустрию.</p>
+                    <blockquote class="about__quote">
+                        <p>Наша миссия — давать честную информацию, которая помогает принимать осознанные решения.</p>
+                        <cite>— Главный редактор, Александр Вайпер</cite>
+                    </blockquote>
+                </div>
+                <figure class="about__figure">
+                    <img src="img/about-image.webp" alt="Редакция Viper Insider" width="500" height="350" loading="lazy">
+                </figure>
+            </div>
+        </section>
+
+        <!-- Форма подписки -->
+        <section class="subscribe section section--alt" id="subscribe">
+            <div class="container subscribe__inner">
+                <h2 class="section__title">Подпишитесь на рассылку</h2>
+                <p class="subscribe__text">Получайте лучшие статьи, обзоры и новости индустрии раз в неделю. Без спама.</p>
+                <form class="subscribe__form" action="#" method="post">
+                    <label for="email" class="sr-only">Ваш Email</label>
+                    <input type="email" id="email" name="email" class="subscribe__input" placeholder="your@email.com" required>
+                    <button type="submit" class="btn btn--primary">Подписаться</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="footer section">
+        <div class="container footer__inner">
+            <div class="footer__col">
+                <h3 class="footer__title">Контакты</h3>
+                <p>Email: <a href="mailto:info@viperinsider.ru">info@viperinsider.ru</a></p>
+                <p>Телефон: +7 (999) 123-45-67</p>
+                <p>Москва, ул. Вейп-стрит, 10</p>
+            </div>
+            <div class="footer__col">
+                <h3 class="footer__title">Меню</h3>
+                <ul class="footer__nav">
+                    <li><a href="#hero">Главная</a></li>
+                    <li><a href="#articles">Статьи</a></li>
+                    <li><a href="#categories">Рубрики</a></li>
+                    <li><a href="#about">О журнале</a></li>
+                </ul>
+            </div>
+            <div class="footer__col">
+                <h3 class="footer__title">Соцсети</h3>
+                <div class="footer__socials">
+                    <a href="#" aria-label="Telegram">Telegram</a>
+                    <a href="#" aria-label="YouTube">YouTube</a>
+                    <a href="#" aria-label="VK">VK</a>
+                </div>
+            </div>
+        </div>
+        <div class="container footer__bottom">
+            <p>&copy; <span id="current-year">2026</span> Viper Insider. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Динамический год в копирайте
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
